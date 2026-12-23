@@ -48,7 +48,10 @@ _PII_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
         re.compile(r"(?<!\w)(?:\+?1[-.\s]?)?(?:\(\d{3}\)\s?|\d{3}[-.\s])\d{3}[-.\s]\d{4}(?!\w)"),
     ),
     ("US_BANK_NUMBER", re.compile(r"\b\d{9}\b")),
-    ("CRYPTO", re.compile(r"\b[13][a-km-zA-HJ-NP-Z1-9]{25,34}\b")),
+    (
+        "CRYPTO",  # Bitcoin base58, or Nano (XNO) nano_/xrb_ addresses
+        re.compile(r"\b(?:[13][a-km-zA-HJ-NP-Z1-9]{25,34}|(?:nano|xrb)_[13][13-9a-km-uw-z]{59})\b"),
+    ),
     ("CREDIT_CARD", re.compile(r"\b(?:\d[ -]*?){13,19}\b")),
 )
 PII_ENTITIES: tuple[str, ...] = (*(entity for entity, _pattern in _PII_PATTERNS), "PERSON")
