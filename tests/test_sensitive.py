@@ -35,7 +35,8 @@ def test_default_pii_needs_a_spacy_model_for_person() -> None:
 def test_pii_finds_each_default_entity() -> None:
     text = (
         "mail ada@example.com, call (555) 123-4567 or 555.123.4567, card 4111 1111 1111 1111, "
-        "ssn 078-05-1120, iban DE89370400440532013000, btc 1BoatSLRHtKNngkdXEeobR76b53LETtpyT"
+        "ssn 078-05-1120, iban DE89370400440532013000, btc 1BoatSLRHtKNngkdXEeobR76b53LETtpyT, "
+        "xno nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3"
     )
     hits = pii(NO_PERSON).detect(text, _context("input"))
     assert _found(hits, text) == [
@@ -46,6 +47,7 @@ def test_pii_finds_each_default_entity() -> None:
         ("US_SSN", "078-05-1120"),
         ("IBAN_CODE", "DE89370400440532013000"),
         ("CRYPTO", "1BoatSLRHtKNngkdXEeobR76b53LETtpyT"),
+        ("CRYPTO", "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3"),
     ]
 
 
